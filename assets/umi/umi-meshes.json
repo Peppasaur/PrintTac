@@ -1,0 +1,86 @@
+{
+  "shell": {
+    "positionOffset": 0,
+    "positionCount": 47949,
+    "indexOffset": 191796,
+    "indexCount": 96162
+  },
+  "mechanism": {
+    "positionOffset": 576444,
+    "positionCount": 12606,
+    "indexOffset": 626868,
+    "indexCount": 25224
+  },
+  "phone": {
+    "positionOffset": 727764,
+    "positionCount": 16371,
+    "indexOffset": 793248,
+    "indexCount": 33354
+  },
+  "screen": {
+    "positionOffset": 926664,
+    "positionCount": 24891,
+    "indexOffset": 1026228,
+    "indexCount": 45195
+  },
+  "cameraRims": {
+    "positionOffset": 1207008,
+    "positionCount": 33408,
+    "indexOffset": 1340640,
+    "indexCount": 51807
+  },
+  "optics": {
+    "positionOffset": 1547868,
+    "positionCount": 34476,
+    "indexOffset": 1685772,
+    "indexCount": 62784
+  },
+  "phoneMount": {
+    "positionOffset": 1936908,
+    "positionCount": 5370,
+    "indexOffset": 1958388,
+    "indexCount": 10800
+  },
+  "arm_left": {
+    "positionOffset": 2001588,
+    "positionCount": 8904,
+    "indexOffset": 2037204,
+    "indexCount": 18030
+  },
+  "arm_right": {
+    "positionOffset": 2109324,
+    "positionCount": 9009,
+    "indexOffset": 2145360,
+    "indexCount": 18192
+  },
+  "joinedFlexure": {
+    "positionOffset": 2218128,
+    "positionCount": 14307,
+    "indexOffset": 2275356,
+    "indexCount": 28200
+  },
+  "joinedContactFace": {
+    "positionOffset": 2388156,
+    "positionCount": 2628,
+    "indexOffset": 2398668,
+    "indexCount": 4782
+  },
+  "lowerFlexure": {
+    "positionOffset": 2417796,
+    "positionCount": 7305,
+    "indexOffset": 2447016,
+    "indexCount": 14676
+  },
+  "upperFlexure": {
+    "positionOffset": 2505720,
+    "positionCount": 7419,
+    "indexOffset": 2535396,
+    "indexCount": 14904
+  },
+  "contactFace": {
+    "positionOffset": 2595012,
+    "positionCount": 1347,
+    "indexOffset": 2600400,
+    "indexCount": 3000
+  }
+}

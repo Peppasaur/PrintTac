@@ -258,6 +258,22 @@ h2 {
   background: #fff;
 }
 
+figure.page-figure {
+  isolation: isolate;
+  background: var(--bg);
+  border: 0;
+  border-radius: 0;
+}
+
+figure.page-figure > img {
+  width: 100%;
+  background: transparent;
+}
+
+figure.page-figure > .blend-with-page {
+  mix-blend-mode: multiply;
+}
+
 .figure figcaption,
 .card figcaption {
   padding: 12px 16px 16px;

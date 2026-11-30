@@ -8,7 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="replay.css?v=20261130-key-moments">
+  <script src="replay.js?v=20261130-key-moments" defer></script>
+  <link rel="stylesheet" href="umi-viewer.css?v=4">
+  <script type="importmap">{"imports":{"three":"./assets/umi/vendor/three.module.min.js"}}</script>
+  <script type="module" src="umi-viewer.js?v=14"></script>
 </head>
 <body>
   <header class="site-header">
@@ -39,7 +44,7 @@
       <div class="actions">
         <a class="btn" href="#video">Video</a>
         <a class="btn ghost" href="https://github.com/pigwu/ARPoseStreamer" target="_blank" rel="noopener">Data Collection Code</a>
-        <a class="btn ghost" href="https://pigwu.github.io/PrintTac-Hardware-Guide/" target="_blank" rel="noopener">Hardware Guide</a>
+        <a class="btn ghost" href="https://inception3d.github.io/PrintTac-Hardware-Guide/" target="_blank" rel="noopener">Hardware Guide</a>
         <a class="btn ghost" href="#bibtex">BibTeX</a>
       </div>
 
@@ -70,8 +75,8 @@
     <section id="overview" class="wrap">
       <h2>Overview</h2>
       <p class="lede">A portable UMI gripper with PrintTac fingers collects demonstrations; independently fabricated fingertips then deploy the same policy on the robot.</p>
-      <figure class="figure">
-        <img src="assets/teaser.jpg" alt="PrintTac system overview: portable UMI collection, modular fingertip, and three contact-rich tasks">
+      <figure class="figure page-figure">
+        <img class="blend-with-page" src="assets/teaser.jpg" alt="PrintTac system overview: portable UMI collection, modular fingertip, and three contact-rich tasks">
         <figcaption>
           Fig. 1. (a) Portable data collection using an iPhone-equipped UMI with PrintTac fingers.
           (b) Modular tactile-finger design with a replaceable fingertip, magnetic sensing electronics, a microcontroller, and a 3D-printed compliant structure.
@@ -84,16 +89,43 @@
       <h2>Hardware</h2>
       <p class="lede">PrintTac is built around mechanical determinism: a PETG flexure printed from a fixed CAD model, an off-the-shelf magnetometer array, and a contact tip that can be swapped in under one minute.</p>
 
+      <div class="umi-viewer" id="umi-3d" aria-labelledby="umi-title">
+        <div class="umi-heading">
+          <h3 id="umi-title">Explore the tactile UMI</h3>
+          <div class="umi-view-controls" id="umi-view-controls" role="group" aria-label="Focus on a component">
+            <button type="button" data-view="phone" aria-pressed="false" disabled>iPhone</button>
+            <button type="button" data-view="wiring" aria-pressed="false" disabled>Underside wiring</button>
+            <button type="button" data-view="fingertip" aria-pressed="false" disabled>Tactile fingertip</button>
+          </div>
+        </div>
+        <div class="umi-stage" id="umi-stage" aria-label="Interactive UMI model">
+          <div id="umi-canvas"></div>
+          <p class="umi-placeholder" id="umi-status" role="status">Loading 3D model…</p>
+          <div class="umi-hotspots" id="umi-hotspots" hidden>
+            <button type="button" class="umi-hotspot" data-hotspot="phone"><span class="umi-pin"></span><span>iPhone</span></button>
+            <button type="button" class="umi-hotspot" data-hotspot="wiring"><span class="umi-pin"></span><span>Underside wiring</span></button>
+            <button type="button" class="umi-hotspot" data-hotspot="fingertip"><span class="umi-pin"></span><span>Tactile fingertip</span></button>
+          </div>
+          <div class="umi-callouts" id="umi-callouts"></div>
+          <div class="umi-stage-footer" id="umi-stage-footer" hidden>
+            <span>Drag to rotate · Pinch<span class="umi-wheel-hint"> or Ctrl + scroll</span> to zoom</span>
+            <button type="button" data-view="overview">Reset view</button>
+          </div>
+        </div>
+        <p class="umi-description" id="umi-view-text" aria-live="polite">The handheld iPhone records vision, motion and touch for review on the computer.</p>
+        <p class="umi-note">Arm and fingertip placement follows the CAD mounting points. The sensor mount, hub, and wiring are modeled from reference images.</p>
+      </div>
+
       <div class="grid-2">
-        <figure class="card">
-          <img src="assets/fea.jpg" alt="Finite element analysis of the PrintTac flexure under shear and normal loads">
+        <figure class="card page-figure">
+          <img class="blend-with-page" src="assets/fea.jpg" alt="Finite element analysis of the PrintTac flexure under shear and normal loads">
           <figcaption>
             Fig. 2. Finite-element analysis under a 30 N load: (a) upward shear, (b) lateral shear, and (c) normal compression. Dual wave-shaped PETG springs keep the structure in the linear elastic regime.
           </figcaption>
           <h3>Why a printed flexure</h3>
           <p>Optical fingertips turn touch into another image to encode, and cast skins change from mix to mix, so a dataset or policy rarely survives a sensor swap. A monolithic PETG flexure keeps the contact-to-signal mapping stable enough to reuse.</p>
         </figure>
-        <figure class="card">
+        <figure class="card page-figure">
           <img src="assets/fingertip.png" alt="Modular PrintTac fingertips with interchangeable contact geometries">
           <figcaption>
             Fig. 3. Modular fingertip adaptations. Planar wiping pads and pointed micro-pinching tips mount on the same sensing base without disturbing the magnetic circuit.
@@ -125,21 +157,6 @@
     <section id="system" class="wrap">
       <h2>Untethered Collection</h2>
       <p class="lede">All visual, tactile, and kinematic streams are ingested on the handheld iPhone. There is no tether to a host PC during demonstration.</p>
-
-      <div class="grid-2 collection-figures">
-        <figure class="card">
-          <img src="assets/wifi.jpg" alt="Wireless tactile streaming from ESP32 to iPhone over Wi-Fi">
-          <figcaption>
-            Each finger is powered from the iPhone over USB-C. Magnetometer packets are broadcast over a phone-hosted Wi-Fi hotspot at 200 Hz and interpolated onto the 60 Hz camera shutter.
-          </figcaption>
-        </figure>
-        <figure class="card">
-          <img src="assets/traj.jpg" alt="Hand-eye calibration trajectory overlap">
-          <figcaption>
-            Offline hand–eye calibration aligns ARKit poses with robot forward kinematics, with average translation residual under 2 mm and rotation under 0.5°.
-          </figcaption>
-        </figure>
-      </div>
 
       <div class="grid-3" style="margin-top:18px">
         <article class="card">
@@ -174,12 +191,12 @@
       <h2>Force Estimation</h2>
       <p class="lede">An MLP trained on one fingertip transfers to an independently fabricated instance without recalibration, fine-tuning, or baseline offset adjustment.</p>
       <div class="grid-2 force-figures">
-        <figure class="figure">
-          <img src="assets/force_mapping.jpg" alt="MLP maps PrintTac measurements to predicted force; wrist torque is supervision only">
+        <figure class="figure page-figure">
+          <img class="blend-with-page" src="assets/force_mapping.jpg" alt="MLP maps PrintTac measurements to predicted force; wrist torque is supervision only">
           <figcaption>Fig. 5. Wrist force–torque is used only for training supervision. Inference uses PrintTac measurements alone.</figcaption>
         </figure>
-        <figure class="figure">
-          <img src="assets/force.jpg" alt="Same-sensor and cross-sensor force estimation error plots">
+        <figure class="figure page-figure">
+          <img class="blend-with-page" src="assets/force.jpg" alt="Same-sensor and cross-sensor force estimation error plots">
           <figcaption>
             Fig. 6. Same-sensor vs. cross-sensor error over 0–25 N.
             Normal: 0.345 N MAE → 0.705 N on a new instance.
@@ -193,14 +210,69 @@
       <h2>Contact-Rich Manipulation</h2>
       <p class="lede">Policies are trained on demonstrations from sensor instances <em>S</em><sub>demo</sub> and rolled out on independently fabricated <em>S</em><sub>eval</sub> without retraining. Each comparison shows PrintTac (left) versus vision-only (right).</p>
 
-      <figure class="figure">
-        <img src="assets/exp_tasks.jpg" alt="Contact-phase signatures for insertion, chip picking, and wiping">
+      <figure class="figure page-figure">
+        <img class="blend-with-page" src="assets/exp_tasks.jpg" alt="Contact-phase signatures for insertion, chip picking, and wiping">
         <figcaption>
           Fig. 7. Magnetic trajectories isolate contact phases: impact / search / snap-through for insertion; contact onset for chip picking; preload and stick–slip for wiping. Four channels are shown for concision.
         </figcaption>
       </figure>
 
-      <div class="grid-tasks">
+      <div class="tactile-replay" id="tactile-replay" hidden>
+        <div class="replay-intro">
+          <div><p class="replay-eyebrow">EXPLORE THE RECORDINGS</p><h3>Tactile replay</h3></div>
+          <p>Video and magnetic signals, synchronized.</p>
+        </div>
+        <div class="replay-tabs" role="tablist" aria-label="Manipulation task">
+          <button type="button" role="tab" id="replay-tab-chip" aria-controls="replay-panel" aria-selected="true" data-task="chip">Chip picking</button>
+          <button type="button" role="tab" id="replay-tab-insert" aria-controls="replay-panel" aria-selected="false" tabindex="-1" data-task="insert">Plug insertion</button>
+          <button type="button" role="tab" id="replay-tab-wipe" aria-controls="replay-panel" aria-selected="false" tabindex="-1" data-task="wipe">Whiteboard wiping</button>
+          <button type="button" role="tab" id="replay-tab-blind_eval" aria-controls="replay-panel" aria-selected="false" tabindex="-1" data-task="blind_eval">Tactile-only wiping</button>
+        </div>
+        <div id="replay-panel" role="tabpanel" aria-labelledby="replay-tab-chip">
+          <div class="replay-description"><p id="replay-description"></p><span id="replay-footage-speed"></span></div>
+          <div class="replay-workspace">
+          <div class="replay-visual">
+          <div class="replay-video-labels"><span>PrintTac</span><span>Vision-only</span></div>
+          <video id="replay-video" controls muted playsinline preload="metadata" aria-label="Task execution comparison"></video>
+          <div class="replay-transport">
+            <button type="button" class="replay-play" id="replay-play">Play recording</button>
+            <output id="replay-clock" aria-label="Video time">0.00 / 0.00 s</output>
+            <label class="replay-speed">Playback <select id="replay-speed" aria-label="Playback speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+          </div>
+          </div>
+          <div class="replay-signal">
+            <div class="replay-signal-header">
+              <div><h4>Magnetic signal</h4><p>PrintTac sensor readings · recorded units</p></div>
+              <div class="replay-sensors" role="group" aria-label="Select sensor">
+                <button type="button" data-sensor="0" aria-pressed="true">S1</button><button type="button" data-sensor="1" aria-pressed="false">S2</button><button type="button" data-sensor="2" aria-pressed="false">S3</button><button type="button" data-sensor="3" aria-pressed="false">S4</button>
+              </div>
+            </div>
+            <div class="replay-readings" aria-label="Current sensor values">
+              <span class="replay-axis-x">X <output id="replay-x">—</output></span>
+              <span class="replay-axis-y">Y <output id="replay-y">—</output></span>
+              <span class="replay-axis-z">Z <output id="replay-z">—</output></span>
+              <span id="replay-state" role="status"></span>
+            </div>
+            <svg id="replay-chart" viewBox="0 0 1000 240" role="slider" tabindex="0" aria-label="Video timeline. Use left and right arrows to seek." aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
+              <defs><clipPath id="replay-plot-clip"><rect x="68" y="14" width="914" height="184"/></clipPath></defs>
+              <g id="replay-grid"></g><g id="replay-gaps"></g>
+              <g id="replay-paths" clip-path="url(#replay-plot-clip)"></g>
+              <g id="replay-markers" aria-hidden="true"></g>
+              <g id="replay-cursor" pointer-events="none"><line y1="14" y2="198"/><circle data-axis="0" r="4"/><circle data-axis="1" r="4"/><circle data-axis="2" r="4"/></g>
+            </svg>
+            <div class="replay-plot-footer"><span>Click or drag the plot to seek.</span><label id="replay-offset-label"><input type="checkbox" id="replay-offset" checked> Include supplied offset</label></div>
+            <div class="replay-key-moments">
+              <h5>Key moments</h5>
+              <div id="replay-event-buttons" role="group" aria-label="Jump to a key moment"></div>
+            </div>
+            <details class="replay-notes"><summary>About these recordings</summary><p>Curves show the available magnetic measurements, not calibrated force. The supplied offset option adds the provided per-sensor reference values. Video and signals use the existing motion-based alignment estimate. Key moments are approximate and marked from the PrintTac footage and signal. Shaded intervals indicate where tactile data is unavailable.</p><p id="replay-recording-info"></p></details>
+          </div>
+          </div>
+          <p id="replay-media-error" role="status" hidden>The video could not be loaded. <a id="replay-original-link" href="assets/chip.mp4">Open the original video</a>.</p>
+        </div>
+      </div>
+
+      <div class="grid-tasks" id="replay-fallback">
         <article class="card task">
           <h3>Chip picking</h3>
           <p>63 demonstrations. Tactile contact onset stops finger closure before the chip fractures. Vision-only often drops or crushes it. 20% → 100%.</p>
@@ -284,7 +356,7 @@
   </footer>
 
   <script>
-    const videos = document.querySelectorAll("video");
+    const videos = document.querySelectorAll("video:not(#experiments video)");
     videos.forEach((video) => {
       video.defaultMuted = video.hasAttribute("muted");
       video.muted = video.defaultMuted;
