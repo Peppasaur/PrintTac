@@ -1,0 +1,56 @@
+.collection-grid { align-items: start; }
+.collection-media { position: relative; aspect-ratio: 16 / 9; isolation: isolate; overflow: hidden; background: #111; }
+.collection-media video { width: 100%; height: 100%; object-fit: contain; }
+.collection-media[data-enhanced="true"] video { cursor: pointer; }
+.collection-signals[hidden] { display: none; }
+.collection-signals {
+  position: absolute; inset: auto 0 0; z-index: 1;
+  display: grid; grid-template-rows: 16px minmax(0, 1fr) 24px; gap: 3px;
+  height: 43%; min-height: 88px; max-height: 144px; padding: 6px 10px 5px;
+  border: 0; border-radius: 0; color: white;
+  background: linear-gradient(0deg, rgba(7, 15, 24, .74), rgba(7, 15, 24, .42) 48%, transparent);
+  pointer-events: none; text-shadow: 0 1px 3px rgba(0, 0, 0, .75); font-variant-numeric: tabular-nums;
+}
+.collection-overlay-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 72%; font-size: 11px; line-height: 1; }
+.collection-line-legend { display: flex; gap: 9px; }
+.collection-line-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.collection-line-legend span::before { content: ""; width: 9px; height: 2px; background: currentColor; }
+.collection-sum-label { white-space: nowrap; opacity: .9; }
+.collection-chart { display: block; width: 72%; height: 100%; min-height: 0; overflow: visible; font-family: inherit; font-size: 10px; }
+.collection-chart text { fill: rgba(255,255,255,.8); }
+.collection-zero-line { stroke: rgba(255,255,255,.25); stroke-width: .8; }
+.collection-trace { fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.collection-cursor { stroke: rgba(255,255,255,.5); stroke-width: .8; }
+.collection-controls { display: flex; align-items: center; gap: 7px; min-width: 0; pointer-events: auto; }
+.collection-controls button {
+  display: grid; place-items: center; flex: 0 0 22px; width: 22px; height: 24px;
+  border: 0; border-radius: 0; padding: 3px; color: white; background: transparent;
+  cursor: pointer; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5));
+}
+.collection-controls button:hover { color: #a6d4ff; }
+.collection-controls button svg { width: 15px; height: 15px; }
+.collection-controls button:focus-visible, .collection-seek:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.collection-seek {
+  appearance: none; -webkit-appearance: none; flex: 1 1 auto; min-width: 20px;
+  height: 18px; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; cursor: pointer;
+}
+.collection-seek::-webkit-slider-runnable-track { height: 2px; border-radius: 1px; background: linear-gradient(to right, #fff var(--played, 0%), rgba(255,255,255,.3) var(--played, 0%)); }
+.collection-seek::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 6px; height: 6px; margin-top: -2px; border: 0; border-radius: 50%; background: white; }
+.collection-seek::-moz-range-track { height: 2px; background: rgba(255,255,255,.3); }
+.collection-seek::-moz-range-progress { height: 2px; background: white; }
+.collection-seek::-moz-range-thumb { width: 6px; height: 6px; border: 0; background: white; }
+.collection-clock { font-size: 11px; line-height: 1; white-space: nowrap; }
+.collection-phase-label { font-size: 10px; white-space: nowrap; opacity: .85; }
+#system .collection-note { max-width: 980px; margin: 12px 0 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+.collection-media:fullscreen { width: 100vw; height: 100vh; aspect-ratio: auto; }
+.collection-media:fullscreen .collection-signals { left: 50%; right: auto; bottom: max(0px, calc((100vh - 56.25vw) / 2)); width: min(100vw, 177.7778vh); transform: translateX(-50%); max-height: 200px; }
+@media (min-width: 861px) and (max-width: 1100px) {
+  .collection-signals { padding-left: 7px; padding-right: 7px; min-height: 82px; }
+  .collection-overlay-heading { width: 76%; font-size: 10px; gap: 3px; }
+  .collection-line-legend { gap: 6px; }
+  .collection-line-legend span { gap: 2px; }
+  .collection-line-legend span::before { width: 6px; }
+  .collection-chart { width: 76%; }
+  .collection-controls { gap: 4px; }
+  .collection-phase-label { display: none; }
+}

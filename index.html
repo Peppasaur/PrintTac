@@ -8,9 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=20261209-buttons">
   <link rel="stylesheet" href="replay.css?v=20261130-key-moments">
-  <script src="replay.js?v=20261130-key-moments" defer></script>
+  <script src="replay.js?v=20261204-no-offset" defer></script>
+  <link rel="stylesheet" href="collection.css?v=20261204-overlay">
+  <script src="assets/collection/signals.js?v=20261204-overlay" defer></script>
+  <script src="collection.js?v=20261208-delta-labels" defer></script>
   <link rel="stylesheet" href="umi-viewer.css?v=4">
   <script type="importmap">{"imports":{"three":"./assets/umi/vendor/three.module.min.js"}}</script>
   <script type="module" src="umi-viewer.js?v=14"></script>
@@ -43,8 +46,8 @@
       </p>
       <div class="actions">
         <a class="btn" href="#video">Video</a>
-        <a class="btn ghost" href="https://github.com/pigwu/ARPoseStreamer" target="_blank" rel="noopener">Data Collection Code</a>
-        <a class="btn ghost" href="https://inception3d.github.io/PrintTac-Hardware-Guide/" target="_blank" rel="noopener">Hardware Guide</a>
+        <a class="btn ghost" href="https://github.com/Inception3D/PrintTac" target="_blank" rel="noopener noreferrer">Data Collection Code</a>
+        <a class="btn ghost" href="https://inception3d.github.io/PrintTac/" target="_blank" rel="noopener noreferrer">Hardware Guide</a>
         <a class="btn ghost" href="#bibtex">BibTeX</a>
       </div>
 
@@ -158,23 +161,33 @@
       <h2>Untethered Collection</h2>
       <p class="lede">All visual, tactile, and kinematic streams are ingested on the handheld iPhone. There is no tether to a host PC during demonstration.</p>
 
-      <div class="grid-3" style="margin-top:18px">
+      <div class="grid-3 collection-grid" style="margin-top:18px">
         <article class="card">
-          <video autoplay muted loop playsinline webkit-playsinline preload="auto" src="assets/umi_chip.mp4"></video>
+          <div class="collection-media">
+            <video autoplay muted loop playsinline webkit-playsinline preload="auto" controls aria-label="Chip picking collection video" src="assets/umi_chip.mp4"></video>
+            <div class="collection-signals" data-collection="chip" aria-label="Chip picking: four right-fingertip magnetic traces" hidden></div>
+          </div>
           <h3>Chip picking</h3>
           <p>UMI demonstration with wrist RGB, PrintTac, and ARKit pose recorded onboard the iPhone.</p>
         </article>
         <article class="card">
-          <video autoplay muted loop playsinline webkit-playsinline preload="auto" src="assets/umi_insert.mp4"></video>
+          <div class="collection-media">
+            <video autoplay muted loop playsinline webkit-playsinline preload="auto" controls aria-label="Plug insertion collection video" src="assets/umi_insert.mp4"></video>
+            <div class="collection-signals" data-collection="insert" aria-label="Plug insertion: four right-fingertip magnetic traces" hidden></div>
+          </div>
           <h3>Plug insertion</h3>
           <p>The same untethered pipeline collects visuo-tactile demonstrations for tight-tolerance insertion.</p>
         </article>
         <article class="card">
-          <video autoplay muted loop playsinline webkit-playsinline preload="auto" src="assets/umi_wipe.mp4"></video>
+          <div class="collection-media">
+            <video autoplay muted loop playsinline webkit-playsinline preload="auto" controls aria-label="Whiteboard wiping collection video" src="assets/umi_wipe.mp4"></video>
+            <div class="collection-signals" data-collection="wipe" aria-label="Whiteboard wiping: four right-fingertip magnetic traces" hidden></div>
+          </div>
           <h3>Whiteboard wiping</h3>
           <p>Contact-rich wiping demonstrations without a host PC tether during collection.</p>
         </article>
       </div>
+      <p class="collection-note">ΔS1–ΔS4 show ΔΣB = (X + Y + Z) − (X₀ + Y₀ + Z₀) for the right fingertip. Wiping uses a recording from a different take, approximately aligned by task phase.</p>
     </section>
 
     <section id="method" class="wrap">
@@ -211,7 +224,7 @@
       <p class="lede">Policies are trained on demonstrations from sensor instances <em>S</em><sub>demo</sub> and rolled out on independently fabricated <em>S</em><sub>eval</sub> without retraining. Each comparison shows PrintTac (left) versus vision-only (right).</p>
 
       <figure class="figure page-figure">
-        <img class="blend-with-page" src="assets/exp_tasks.jpg" alt="Contact-phase signatures for insertion, chip picking, and wiping">
+        <img class="blend-with-page" src="assets/exp_tasks.jpg?v=20261209-paper" alt="Contact-phase signatures for insertion, chip picking, and wiping">
         <figcaption>
           Fig. 7. Magnetic trajectories isolate contact phases: impact / search / snap-through for insertion; contact onset for chip picking; preload and stick–slip for wiping. Four channels are shown for concision.
         </figcaption>
@@ -260,12 +273,12 @@
               <g id="replay-markers" aria-hidden="true"></g>
               <g id="replay-cursor" pointer-events="none"><line y1="14" y2="198"/><circle data-axis="0" r="4"/><circle data-axis="1" r="4"/><circle data-axis="2" r="4"/></g>
             </svg>
-            <div class="replay-plot-footer"><span>Click or drag the plot to seek.</span><label id="replay-offset-label"><input type="checkbox" id="replay-offset" checked> Include supplied offset</label></div>
+            <div class="replay-plot-footer"><span>Click or drag the plot to seek.</span><label id="replay-offset-label" hidden><input type="checkbox" id="replay-offset"> Include supplied offset</label></div>
             <div class="replay-key-moments">
               <h5>Key moments</h5>
               <div id="replay-event-buttons" role="group" aria-label="Jump to a key moment"></div>
             </div>
-            <details class="replay-notes"><summary>About these recordings</summary><p>Curves show the available magnetic measurements, not calibrated force. The supplied offset option adds the provided per-sensor reference values. Video and signals use the existing motion-based alignment estimate. Key moments are approximate and marked from the PrintTac footage and signal. Shaded intervals indicate where tactile data is unavailable.</p><p id="replay-recording-info"></p></details>
+            <details class="replay-notes"><summary>About these recordings</summary><p>Curves show the available magnetic measurements, not calibrated force. No supplied reference offset is applied. Video and signals use the existing motion-based alignment estimate. Key moments are approximate and marked from the PrintTac footage and signal. Shaded intervals indicate where tactile data is unavailable.</p><p id="replay-recording-info"></p></details>
           </div>
           </div>
           <p id="replay-media-error" role="status" hidden>The video could not be loaded. <a id="replay-original-link" href="assets/chip.mp4">Open the original video</a>.</p>

@@ -7,6 +7,8 @@
   const video = byId('replay-video');
   const chart = byId('replay-chart');
   const colors = ['#426cb4', '#338467', '#bd7136'];
+  // Temporarily display the recorded values without the separately supplied offsets.
+  const SUPPLIED_OFFSETS_ENABLED = false;
   const descriptions = {
     chip: 'Grasping and lifting a fragile chip. Compare contact feedback with vision-only execution.',
     insert: 'Inserting a plug into a tight socket. Explore the magnetic readings during the approach and insertion.',
@@ -56,7 +58,7 @@
     chart.setAttribute('viewBox', `0 0 ${width} 240`);
     const clip = root.querySelector('#replay-plot-clip rect');
     Object.entries({ x: plot.left, y: plot.top, width: plot.right - plot.left, height: plot.bottom - plot.top }).forEach(([k, v]) => clip.setAttribute(k, v));
-    const offset = byId('replay-offset').checked && task.suppliedOffset ? task.suppliedOffset : Array(12).fill(0);
+    const offset = SUPPLIED_OFFSETS_ENABLED && byId('replay-offset').checked && task.suppliedOffset ? task.suppliedOffset : Array(12).fill(0);
     displayedValues = task.values.map(row => row.slice(sensor * 3, sensor * 3 + 3).map((v, a) => v + offset[sensor * 3 + a]));
     // Keep a stable scale while playing; changing sensors or offset explicitly rescales it.
     const visibleValues = displayedValues.filter((_, i) => task.times[i] >= 0 && task.times[i] <= task.duration).flat();
@@ -170,8 +172,8 @@
     byId('replay-panel').setAttribute('aria-labelledby', `replay-tab-${name}`);
     byId('replay-description').textContent = descriptions[name];
     byId('replay-footage-speed').textContent = `Original footage: ${task.footageSpeed}×`;
-    byId('replay-offset-label').hidden = !task.suppliedOffset;
-    byId('replay-offset').checked = Boolean(task.suppliedOffset);
+    byId('replay-offset-label').hidden = !SUPPLIED_OFFSETS_ENABLED || !task.suppliedOffset;
+    byId('replay-offset').checked = SUPPLIED_OFFSETS_ENABLED && Boolean(task.suppliedOffset);
     byId('replay-recording-info').textContent = `${task.values.length} recorded samples. Available in this video from ${Math.max(0, task.times[0]).toFixed(2)} to ${Math.min(task.duration, task.times.at(-1)).toFixed(2)} seconds.`;
     byId('replay-media-error').hidden = true;
     byId('replay-original-link').href = `assets/${name}.mp4`;
